@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>المتجر | منتجة ذكية</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="index.html"><span class="brand-mark">◉</span><span>منتجة ذكية</span></a>
+      <nav class="nav-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="products.html" class="active">المتجر</a>
+        <a href="ai.html">AI</a>
+        <a href="about.html">من نحن</a>
+        <a href="contact.html">تواصل</a>
+      </nav>
+      <div class="topbar-actions">
+        <button class="theme-toggle" type="button">🌙</button>
+        <a class="icon-pill" href="cart.html">🛒 <span id="cart-count">0</span></a>
+        <a class="btn btn-outline" href="login.html">تسجيل الدخول</a>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <section class="glass-card page-hero">
+        <div>
+          <p class="eyebrow">المتجر</p>
+          <h1>استكشف المنتجات الأصيلة للأسر المنتجة</h1>
+          <p>ابحث، فلتر، واحفظ ما يعجبك في قائمة المفضلة.</p>
+        </div>
+        <img src="images/product-1.svg" alt="تصميم متجر" />
+      </section>
+
+      <section class="filters-bar glass-card">
+        <input id="product-search" type="search" placeholder="ابحث عن اسم المنتج أو التصنيف" />
+        <select id="category-filter">
+          <option value="all">جميع المنتجات</option>
+          <option value="handmade">يدوية</option>
+          <option value="food">طعام</option>
+          <option value="accessories">إكسسوارات</option>
+          <option value="eco">بيئية</option>
+        </select>
+        <button id="toggle-wishlist" class="btn btn-secondary" type="button">عرض المفضلة</button>
+      </section>
+
+      <section id="products-list" class="product-grid"></section>
+    </main>
+
+    <footer class="footer">
+      <div>
+        <h3>منتجة ذكية</h3>
+        <p>متجر عربي يربط بين الاحتراف والتصميم.</p>
+      </div>
+      <div>
+        <a href="about.html">من نحن</a>
+        <a href="contact.html">تواصل</a>
+        <a href="dashboard.html">لوحة التحكم</a>
+      </div>
+    </footer>
+
+    <div id="toast" class="toast" aria-live="polite"></div>
+    <script src="js/main.js"></script>
+  </body>
+</html>

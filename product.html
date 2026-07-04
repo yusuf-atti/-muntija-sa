@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>تفاصيل المنتج | منتجة ذكية</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="index.html"><span class="brand-mark">◉</span><span>منتجة ذكية</span></a>
+      <nav class="nav-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="products.html">المتجر</a>
+        <a href="ai.html">AI</a>
+        <a href="about.html">من نحن</a>
+        <a href="contact.html">تواصل</a>
+      </nav>
+      <div class="topbar-actions">
+        <button class="theme-toggle" type="button">🌙</button>
+        <a class="icon-pill" href="cart.html">🛒 <span id="cart-count">0</span></a>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <section class="product-detail glass-card">
+        <img id="product-image" src="images/product-2.svg" alt="منتج" />
+        <div>
+          <p class="eyebrow">تفاصيل المنتج</p>
+          <h1 id="product-name">...</h1>
+          <p id="product-description"></p>
+          <div class="price-row">
+            <strong id="product-price"></strong>
+            <button id="add-detail-btn" class="btn btn-primary" type="button">أضف إلى السلة</button>
+          </div>
+          <div class="meta-tags" id="product-tags"></div>
+          <div class="review-box">
+            <h3>تقييمات</h3>
+            <p>⭐️⭐️⭐️⭐️☆ تقييم 4.8 من 120 عميلًا</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" aria-live="polite"></div>
+    <script src="js/main.js"></script>
+  </body>
+</html>

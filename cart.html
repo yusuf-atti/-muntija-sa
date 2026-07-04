@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>السلة | منتجة ذكية</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="index.html"><span class="brand-mark">◉</span><span>منتجة ذكية</span></a>
+      <nav class="nav-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="products.html">المتجر</a>
+        <a href="ai.html">AI</a>
+        <a href="about.html">من نحن</a>
+        <a href="contact.html">تواصل</a>
+      </nav>
+      <div class="topbar-actions">
+        <button class="theme-toggle" type="button">🌙</button>
+        <a class="icon-pill" href="cart.html">🛒 <span id="cart-count">0</span></a>
+      </div>
+    </header>
+
+    <main class="page-shell cart-layout">
+      <section class="glass-card cart-list">
+        <h1>سلة المشتريات</h1>
+        <div id="cart-items"></div>
+      </section>
+      <aside class="glass-card cart-summary">
+        <h2>ملخص الطلب</h2>
+        <div class="summary-row"><span>الإجمالي</span><strong id="subtotal">0 ر.س</strong></div>
+        <div class="summary-row"><span>الخصم</span><strong id="discount">0 ر.س</strong></div>
+        <div class="summary-row total"><span>الإجمالي النهائي</span><strong id="total">0 ر.س</strong></div>
+        <input id="coupon-input" type="text" placeholder="أدخل كوبون الخصم" />
+        <button id="coupon-btn" class="btn btn-primary" type="button">تطبيق</button>
+        <a class="btn btn-secondary" href="checkout.html">إتمام الشراء</a>
+      </aside>
+    </main>
+
+    <div id="toast" class="toast" aria-live="polite"></div>
+    <script src="js/main.js"></script>
+  </body>
+</html>
