@@ -3,32 +3,241 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>من نحن | منتجة ذكية</title>
+    <meta name="description" content="متجر إلكتروني احترافي للأسر المنتجة - مَنتَج" />
+    <title>منتجة ذكية | Muntija</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
     <header class="topbar">
-      <a class="brand" href="index.html"><span class="brand-mark">◉</span><span>مَنتَج</span></a>
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="images/logo-mark.svg" alt="شعار منتجة ذكية" />
+        <span>منتجة ذكية <small>Muntija</small></span>
+      </a>
       <nav class="nav-links">
-        <a href="index.html">الرئيسية</a>
+        <a href="index.html" class="active">الرئيسية</a>
         <a href="products.html">المتجر</a>
         <a href="ai.html">AI</a>
-        <a href="about.html" class="active">من نحن</a>
+        <a href="about.html">من نحن</a>
         <a href="contact.html">تواصل</a>
       </nav>
       <div class="topbar-actions">
-        <button class="theme-toggle" type="button">🌙</button>
+        <button class="theme-toggle" type="button" aria-label="تبديل الوضع">🌙</button>
+        <a class="icon-pill" href="cart.html">🛒 <span id="cart-count">0</span></a>
+        <a class="btn btn-outline" href="login.html">تسجيل الدخول</a>
       </div>
     </header>
 
-    <main class="page-shell">
-      <section class="glass-card about-card">
-        <h1>منصة منتجة ذكية</h1>
-        <p>نحن نؤمن بأن كل أسرة منتجة تستحق فرصة للنمو، والوصول إلى السوق، والتوسع عبر التكنولوجيا.</p>
-        <p>تجمع منصة منتجة ذكية بين المتجر الإلكتروني، أدوات الذكاء الاصطناعي، ودعم الأعمال الصغيرة لتصبح نقطة انطلاق حقيقية لأي مشروع إنتاجي.</p>
-        <p>المتجر مصمم ليكون جاهزًا للنشر على الويب أو تحويله إلى تطبيق WebView بدون أي تعقيدات.</p>
+    <main>
+      <section class="hero glass-card">
+        <div class="hero-copy">
+          <p class="eyebrow">منزل الإنتاج إلى منصة النمو</p>
+          <h1>ادعم الأسر المنتجة، واكتشف منتجات أصيلة، وابدأ مشروعك مع الذكاء الاصطناعي.</h1>
+          <p>منصة عربية حديثة تجمع بين التجارة الإلكترونية، التوعية، والأدوات الذكية لإدارة الأعمال الصغيرة والمنتجات اليدوية.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="products.html">تسوق الآن</a>
+            <a class="btn btn-secondary" href="ai.html">اختبر AI</a>
+          </div>
+          <div class="hero-stats">
+            <div><strong>+3,500</strong><span>عميل</span></div>
+            <div><strong>98%</strong><span>رضا</span></div>
+            <div><strong>24/7</strong><span>دعم</span></div>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img src="images/hero-illustration.svg" alt="تصميم متجر منتجة ذكية" />
+        </div>
+      </section>
+
+      <section class="search-section">
+        <form class="search-box" role="search" action="products.html">
+          <input type="search" name="q" placeholder="ابحث عن منتجات أو أسر منتجة..." />
+          <button class="btn btn-primary" type="submit">بحث</button>
+        </form>
+      </section>
+
+      <section class="section-block">
+        <div class="section-heading">
+          <p class="eyebrow">الأقسام</p>
+          <h2>اختَر ما يناسبك</h2>
+        </div>
+        <div class="category-grid">
+          <article class="glass-card category-card">
+            <h3>الأعمال اليدوية</h3>
+            <p>أدوات، زينة، هدايا، وإبداعات أصلية.</p>
+          </article>
+          <article class="glass-card category-card">
+            <h3>الطعام والملبوسات</h3>
+            <p>مخبوزات، تحضيرات، وملابس مستوحاة من التراث.</p>
+          </article>
+          <article class="glass-card category-card">
+            <h3>الإكسسوارات</h3>
+            <p>حقائب، مجوهرات، وأكسسوارات فاخرة.</p>
+          </article>
+          <article class="glass-card category-card">
+            <h3>المنتجات البيئية</h3>
+            <p>حلول مستدامة مصنوعة يدويًا.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-heading">
+          <p class="eyebrow">المنتجات المميزة</p>
+          <h2>أحدث ما قدمته الأسر المنتجة</h2>
+        </div>
+        <div id="featured-products" class="product-grid"></div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-heading">
+          <p class="eyebrow">الأسر المنتجة</p>
+          <h2>قصص تُشبه أحلامك</h2>
+        </div>
+        <div class="family-grid">
+          <article class="glass-card family-card">
+            <img src="images/family-1.svg" alt="أسرة منتجة" />
+            <h3>عائلة الندى</h3>
+            <p>تنتج فواكه مجففة ومشروبات طبيعية من المزارع المحلية.</p>
+          </article>
+          <article class="glass-card family-card">
+            <img src="images/family-2.svg" alt="أسرة منتجة" />
+            <h3>بيت الحِرَف</h3>
+            <p>أعمال يدوية مستوحاة من التراث وتُصنع بلمسة عصرية.</p>
+          </article>
+          <article class="glass-card family-card">
+            <img src="images/product-1.svg" alt="منتجات فاخرة" />
+            <h3>مَجموعة اللمسة</h3>
+            <p>مجموعة من الإكسسوارات والمنتجات المميزة حسب الموسم.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-block stats-section glass-card">
+        <div class="section-heading">
+          <p class="eyebrow">إحصائيات</p>
+          <h2>أرقام تعكس التقدم</h2>
+        </div>
+        <div class="stats-grid">
+          <div><strong>120+</strong><span>أسرة منتجة</span></div>
+          <div><strong>40K+</strong><span>طلب تم تسليمه</span></div>
+          <div><strong>25</strong><span>مدينة نشطة</span></div>
+          <div><strong>93%</strong><span>معدل التكرار</span></div>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-heading">
+          <p class="eyebrow">تقييمات العملاء</p>
+          <h2>ما يقوله الناس عنا</h2>
+        </div>
+        <div class="testimonial-grid">
+          <article class="glass-card testimonial-card">
+            <p>“سهولة التصفح والسرعة في الشحن جعلت تجربتي ممتعة للغاية.”</p>
+            <strong>سارة الزهراني</strong>
+          </article>
+          <article class="glass-card testimonial-card">
+            <p>“أحببت أن الأداة الذكية ساعدتني في اختيار الأسعار المناسبة لمنتجاتي.”</p>
+            <strong>أحمد السلمي</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-heading">
+          <p class="eyebrow">المدونة</p>
+          <h2>أفكار تسويقية وأخبار السوق</h2>
+        </div>
+        <div class="blog-grid">
+          <article class="glass-card blog-card">
+            <h3>كيف تُقدّم منتجاتك بشكل احترافي؟</h3>
+            <p>نصائح عملية لعرض المنتجات على المتاجر الرقمية.</p>
+          </article>
+          <article class="glass-card blog-card">
+            <h3>دور الذكاء الاصطناعي في التوسع</h3>
+            <p>اكتشف كيف يمكن للأدوات الذكية أن تعزز مبيعاتك.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-heading">
+          <p class="eyebrow">الأسئلة الشائعة</p>
+          <h2>كل ما تحتاجه عن المنصة</h2>
+        </div>
+        <div class="faq-list">
+          <details class="glass-card faq-item">
+            <summary>كيف أبدأ كأسر منتجة؟</summary>
+            <p>يمكنك التسجيل وإنشاء متجرك الخاص خلال دقائق بسيطة.</p>
+          </details>
+          <details class="glass-card faq-item">
+            <summary>هل يمكنني استخدام المنصة بدون خبرة تقنية؟</summary>
+            <p>نعم، الواجهة مصممة لتكون سهلة ومباشرة.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-heading">
+          <p class="eyebrow">لماذا تختار منتجة ذكية؟</p>
+          <h2>متجر موثوق ومصمم لتوسيع أعمالك</h2>
+        </div>
+        <div class="category-grid">
+          <article class="glass-card category-card premium-card">
+            <h3>شحن سريع</h3>
+            <p>توصيل موثوق يصل إلى معظم المدن في وقت قصير.</p>
+          </article>
+          <article class="glass-card category-card premium-card">
+            <h3>دفع آمن</h3>
+            <p>نظام دفع بسيط وآمن يدعم المتاجر الرقمية الحديثة.</p>
+          </article>
+          <article class="glass-card category-card premium-card">
+            <h3>دعم مستمر</h3>
+            <p>فريق دعم جاهز لمساعدة الأسر المنتجة والعملاء.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-block importance-section glass-card">
+        <div class="importance-copy">
+          <p class="eyebrow">أهمية المتجر</p>
+          <h2>منصة تجمع بين الطابع المحلي والاحتراف الرقمي</h2>
+          <p>تمنح المتجر فرصة لعرض المنتجات الأصلية، بناء الثقة، وزيادة المبيعات من خلال تجربة تسوق ممتعة ومناسبة للأسر المنتجة.</p>
+        </div>
+        <div class="importance-badges">
+          <span>إعلانات ذكية</span>
+          <span>تسويق محلي</span>
+          <span>تحليلات سريعة</span>
+          <span>تجربة مميزة</span>
+        </div>
+      </section>
+
+      <section class="section-block partners-section">
+        <p class="eyebrow">الشركاء</p>
+        <div class="partner-logos">
+          <span>Stripe</span>
+          <span>Google</span>
+          <span>Airbnb</span>
+          <span>Apple</span>
+        </div>
       </section>
     </main>
+
+    <footer class="footer">
+      <div>
+        <h3>منتجة ذكية</h3>
+        <p>منصة عربية تجمع بين التجارة والتطوير والذكاء الاصطناعي.</p>
+      </div>
+      <div>
+        <a href="about.html">من نحن</a>
+        <a href="contact.html">تواصل</a>
+        <a href="dashboard.html">لوحة التحكم</a>
+      </div>
+    </footer>
+
+    <div id="toast" class="toast" aria-live="polite"></div>
     <script src="js/main.js"></script>
   </body>
 </html>
